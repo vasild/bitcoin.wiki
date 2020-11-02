@@ -4,7 +4,7 @@ Given that BIP155 is now implemented. Getting I2P support means being able to co
 
 #### 1.1. Using I2P SOCKS5 proxy
 
-* Minimal changes to the source code - just add a new option `-i2pproxy=`, as SOCKS5 proxies are already supported.
+* Minimal changes to the source code - just add a new option `-i2pproxy=`, as SOCKS5 proxies are already supported by Bitcoin Core.
 * Easy to configure for the user - just enable the SOCKS5 proxy on the I2P daemon.
 * Implemented in https://github.com/bitcoin/bitcoin/pull/20254.
 
