@@ -28,4 +28,4 @@ Given that BIP155 is now implemented. Getting I2P support means being able to co
 * Easy to configure for the user - just enable SAM on the I2P daemon.
 * Not implemented yet.
 * It will completely resolve the problem with distinguishing I2P connections from others because they are accepted via the SAM protocol.
-* We will get the I2P address of the peer that is connecting to us. While the I2P are free/easy to generate, it is "impossible" to steal or impersonate as somebody else's address. This would make it possible to add trusted I2P nodes to `-whitelist=`.
+* We will get the I2P address of the peer that is connecting to us. While I2P addresses are free/easy to generate, it is "impossible" to steal or impersonate as somebody else's address. This would make it possible to add trusted I2P nodes to `-whitelist=`.
