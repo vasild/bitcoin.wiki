@@ -10,7 +10,7 @@ Given that BIP155 is now implemented. Getting I2P support means being able to co
 
 #### 1.2. Using I2P client protocol [SAM](https://geti2p.net/en/docs/api/samv3)
 
-* Bigger changes to the source code.
+* Moderate changes to the source code.
 * Easy to configure for the user - just enable SAM on the I2P daemon.
 * Not implemented yet.
 
@@ -24,7 +24,7 @@ Given that BIP155 is now implemented. Getting I2P support means being able to co
 
 #### 2.2. Using I2P client protocol [SAM](https://geti2p.net/en/docs/api/samv3)
 
-* Bigger changes to the source code.
+* Moderate changes to the source code.
 * Easy to configure for the user - just enable SAM on the I2P daemon.
 * Not implemented yet.
 * It will completely resolve the problem with distinguishing I2P connections from others because they are accepted via the SAM protocol.
