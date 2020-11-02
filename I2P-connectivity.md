@@ -16,7 +16,7 @@ Given that BIP155 is now implemented. Getting I2P support means being able to co
 
 ### 2. Accepting connections from I2P peers (accept incoming)
 
-#### 2.1. Using I2P hidden service
+#### 2.1. Using I2P hidden service (statically configured inside the I2P daemon)
 
 * Minimal changes to the source code - either none, or if we want to distinguish incoming I2P connections from others, then introduce `-bind=addr:port=i2p`.
 * Tedious to configure for the user - a hidden service must be configured and managed in the I2P daemon.
