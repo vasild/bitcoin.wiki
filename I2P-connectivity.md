@@ -1,4 +1,4 @@
-Given that BIP155 is now implemented. Getting I2P support means being able to connect to the I2P network. Gossip of I2P addresses will work automatically without any further changes. I2P connectivity may be split in two:
+Given that BIP155 is now implemented, getting I2P support means being able to connect to the I2P network. Gossip of I2P addresses will work automatically without any further changes. I2P connectivity may be split in two:
 
 ### 1. Connecting to I2P addresses (make outgoing)
 
