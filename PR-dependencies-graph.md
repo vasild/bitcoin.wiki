@@ -9,3 +9,14 @@ strict digraph calls {
   [xlabel="depends"];
 }
 ```
+
+Generate a SVG image from this wiki using:
+```sh
+echo -ne '/^strict digraph/,/^}/p\nq\n' \
+  |ed -s '!w3m -dump https://github.com/vasild/bitcoin/wiki/PR-dependencies-graph' \
+  |dot -Tsvg \
+  |sed -E 's|<text (.+)>#([0-9]+) (.+)</text>|<text \1><a xlink:href="https://github.com/bitcoin/bitcoin/pull/\2">#\2 \3</a></text>|g' \
+  > prdeps.svg
+```
+
+[Example generated image.](https://github.com/vasild/bitcoin/wiki/PR-dependencies-graph-example.svg)
