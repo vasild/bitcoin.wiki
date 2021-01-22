@@ -1,9 +1,9 @@
 ```gv
 strict digraph calls {
-  "#20685"
-  -> "#20788 https://github.com/bitcoin/bitcoin/pull/20788";
+  "#20685 Add I2P support using I2P SAM"
+  -> "#20788 net: add RAII socket...";
 
-  "#19203"
-  -> "#20788";
+  "#19203 net: Add regression fuzz harness for CVE-2017-18350..."
+  -> "#20788 net: add RAII socket...";
 }
 ```
