@@ -1,0 +1,88 @@
+<pre>
+BIP:
+Layer: Peer Services
+Title: nounsolicitedaddr message
+Authors: Vasil Dimov <vd@FreeBSD.org>
+Comments-Summary: No comments yet.
+Comments-URI: https://github.com/bitcoin/bips/wiki/Comments:BIP-nounsolicitedaddr
+Status: Draft
+Type: Standards Track
+Created: 2021-06-30
+License: BSD-2-Clause
+</pre>
+
+==Introduction==
+
+===Abstract===
+
+This document proposes a new P2P message to avoid relay of addresses to peers
+that don't make any use of them.
+
+===Copyright===
+
+This BIP is licensed under the 2-clause BSD license.
+
+===Motivation===
+
+The propagation of nodes' addresses in the Bitcoin network works in two ways:
+
+1. A node may explicitly request another node to send it a bunch of addresses,
+using the
+[https://developer.bitcoin.org/reference/p2p_networking.html#getaddr getaddr]
+message.
+
+2. Nodes occasionally send unsolicited address messages to other nodes which in
+turn send them to other nodes.
+
+The second point relies on the assumption that a node which receives
+unsolicited address message will further relay it to others, eventually, or
+at least do something useful with it (maybe add it to its own local address
+database).
+However, that is not true for some nodes which just ignore such messages (for
+example SPV nodes, or block-only connections of Bitcoin Core),
+acting as black holes and impeding address propagation.
+This BIP aims to address the problem by having those nodes announce themselves
+as such.
+
+==Specification==
+
+<blockquote>
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD",
+"SHOULD NOT", "RECOMMENDED",  "MAY", and "OPTIONAL" in this document are to be
+interpreted as described in
+[https://tools.ietf.org/html/rfc2119 RFC 2119].
+</blockquote>
+
+The <code>nounsolicitedaddr</code> message is defined as a message where
+<code>pchCommand == "nounsolicitedaddr"</code>.
+It has no payload, is serialized in the standard encoding for P2P messages and
+has the following meaning: the node that emitted it wishes to not receive
+unsolicited address messages (either
+[https://developer.bitcoin.org/reference/p2p_networking.html#addr addr] or
+[https://developer.bitcoin.org/reference/p2p_networking.html#addrv2 addrv2]).
+
+Nodes are RECOMMENDED to send <code>nounsolicitedaddr</code> to their peers if
+they do not further relay addresses to other nodes or do anything useful with
+the unsolicited address messages they receive.
+This way they will improve address propagation network-wise and will reduce
+incoming traffic to themselves.
+
+Nodes that receive <code>nounsolicitedaddr</code> are RECOMMENDED to not send
+unsolicited address messages to the nodes from which they received
+<code>nounsolicitedaddr</code>.
+
+==Signaling==
+
+The <code>nounsolicitedaddr</code> message can be sent at any time during the
+communication. This would allow a node to "switch off" after some time or after
+it has accumulated sufficient addresses.
+
+==Compatibility==
+
+Nodes that don't support <code>nounsolicitedaddr</code> SHOULD ignore it.
+
+Nodes SHOULD NOT treat for misbehavior other nodes that have ignored their
+<code>nounsolicitedaddr</code> message and send unsolicited address messages
+nevertheless.
+
+==Acknowledgements==
