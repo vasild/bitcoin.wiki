@@ -57,13 +57,14 @@ The <code>nounsolicitedaddr</code> message is defined as a message where
 <code>pchCommand == "nounsolicitedaddr"</code>.
 It has no payload, is serialized in the standard encoding for P2P messages and
 has the following meaning: the node that emitted it wishes to not receive
-unsolicited address messages (either
+unsolicited address messages (either unsolicited
 [https://developer.bitcoin.org/reference/p2p_networking.html#addr addr] or
+unsolicited
 [https://developer.bitcoin.org/reference/p2p_networking.html#addrv2 addrv2]).
 
 Nodes are RECOMMENDED to send <code>nounsolicitedaddr</code> to their peers if
-they do not further relay addresses to other nodes or do anything useful with
-the unsolicited address messages they receive.
+they do not further relay addresses to other nodes and do not do anything useful
+with the unsolicited address messages they receive.
 This way they will improve address propagation network-wise and will reduce
 incoming traffic to themselves.
 
@@ -84,5 +85,10 @@ Nodes that don't support <code>nounsolicitedaddr</code> SHOULD ignore it.
 Nodes SHOULD NOT treat for misbehavior other nodes that have ignored their
 <code>nounsolicitedaddr</code> message and send unsolicited address messages
 nevertheless.
+
+A node that receives <code>nounsolicitedaddr</code> followed by
+<code>getaddr</code> is expected to still reply to <code>getaddr</code> like
+usual. <code>nounsolicitedaddr</code> only relates to unsolicited address
+messages.
 
 ==Acknowledgements==
