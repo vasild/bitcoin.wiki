@@ -1,0 +1,32 @@
+Erlay paper: https://arxiv.org/pdf/1905.10518.pdf
+
+page 1:
+> Today, Bitcoin disseminates transactions by ensuring that every
+message received by a node is transmitted to all of its neighbors.
+This flooding has high fault-tolerance ...
+However, flooding has poor bandwidth efficiency: every node in
+the network learns about the transaction multiple times. Our em-
+pirical measurements demonstrate that transaction announcements
+account for 30–50% of the overall Bitcoin traffic.
+
+[INV/TX messages](https://developer.bitcoin.org/reference/p2p_networking.html#inv) are used in the flooding (36 bytes). The actual transactions (a few 100s of bytes) are sent in an efficient way - without flooding/duplication where every node receives a given transaction just once.
+
+What is meant by "transaction announcements"? INV/TX messages or actual transactions?
+
+With some [added counting](https://github.com/vasild/bitcoin/tree/count_redundant_inv_tx), after running a listening node with ~100 connections for ~48 hours:
+
+```
+"totalbytesrecv": 1341343657,
+"totalbytessent": 56168391051,
+"totalbytesrecv_inv_tx": 661329290,
+"totalbytesrecv_inv_tx_redundant": 613923732,
+"totalbytessent_inv_tx": 706329175,
+"totalbytessent_inv_tx_redundant": 111107520,
+"totalbytessent_inv_tx_mempool": 0,
+```
+
+Sent+recv INV/TX is 2.4% from the total traffic _(.totalbytesrecv_inv_tx + .totalbytessent_inv_tx) / (.totalbytesrecv + .totalbytessent) * 100_.
+
+From that 53% is redundant _(.totalbytesrecv_inv_tx_redundant + .totalbytessent_inv_tx_redundant) / (.totalbytesrecv_inv_tx + .totalbytessent_inv_tx) * 100_.
+
+Which part is Erlay aiming to optimize?
