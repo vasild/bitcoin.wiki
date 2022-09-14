@@ -30,3 +30,10 @@ Sent+recv INV/TX is 2.4% from the total traffic _(.totalbytesrecv_inv_tx + .tota
 From that 53% is redundant _(.totalbytesrecv_inv_tx_redundant + .totalbytessent_inv_tx_redundant) / (.totalbytesrecv_inv_tx + .totalbytessent_inv_tx) * 100_.
 
 Which part is Erlay aiming to optimize?
+
+page 2:
+> The main idea behind our protocol
+is to reduce the amount of information propagated via flooding
+and instead use an efficient set reconciliation method
+
+That is just 2.4% of the total traffic?
