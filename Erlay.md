@@ -9,7 +9,7 @@ the network learns about the transaction multiple times. Our em-
 pirical measurements demonstrate that transaction announcements
 account for 30–50% of the overall Bitcoin traffic.
 
-[INV/TX messages](https://developer.bitcoin.org/reference/p2p_networking.html#inv) are used in the flooding (36 bytes). The actual transactions (a few 100s of bytes) are sent in an efficient way - without flooding/duplication where every node receives a given transaction just once.
+Currently [INV/TX messages](https://developer.bitcoin.org/reference/p2p_networking.html#inv) are used in the flooding (36 bytes) and the actual transactions (a few 100s of bytes) are sent in an efficient way - without flooding/duplication where every node receives a given transaction just once.
 
 What is meant by "transaction announcements"? INV/TX messages or actual transactions?
 
