@@ -29,6 +29,8 @@ Sent+recv INV/TX is 2.4% from the total traffic _(.totalbytesrecv_inv_tx + .tota
 
 From that 53% is redundant _(.totalbytesrecv_inv_tx_redundant + .totalbytessent_inv_tx_redundant) / (.totalbytesrecv_inv_tx + .totalbytessent_inv_tx) * 100_.
 
+So, the redundant traffic is 1.2% (53% of 2.4%) of the total traffic.
+
 Which part is Erlay aiming to optimize?
 
 page 2:
@@ -36,4 +38,12 @@ page 2:
 is to reduce the amount of information propagated via flooding
 and instead use an efficient set reconciliation method
 
-That is just 2.4% of the total traffic?
+That is just 1.2%?
+
+Repeated run after a few weeks:
+redundant / total traffic: 3%
+average traffic speed: 120 KiB/s
+
+On a non-listening node, over ~24h:
+redundant / total traffic: 9%
+average traffic speed: 5 KiB/s
