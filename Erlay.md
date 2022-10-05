@@ -40,10 +40,10 @@ and instead use an efficient set reconciliation method
 
 That is just 1.2%?
 
-Repeated run after a few weeks:
-redundant / total traffic: 3%
-average traffic speed: 120 KiB/s
+Repeated run over ~5 days, ending Oct 5 2022:
+* redundant / total traffic: 3%
+* average traffic speed: 120 KiB/s
 
-On a non-listening node, over ~24h:
-redundant / total traffic: 9%
-average traffic speed: 5 KiB/s
+On a non-listening node, over ~24h, ending Oct 5 2022:
+* redundant / total traffic: 9%
+* average traffic speed: 5 KiB/s
