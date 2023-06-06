@@ -50,3 +50,12 @@ For example (this is [real code](https://github.com/bitcoin/bitcoin/blob/f4a8269
 ```
 
 Was the `if` condition changed?
+
+What about this:
+
+```diff
+         if (m_shift < n || m_shift >= std::numeric_limits<uint64_t>::max() || m_shift < std::numeric_limits<I>::min() || m_shift > std::numeric_limits<I>::max()) {
++            foo;
+             throw std::ios_base::failure("differential value overflow");
+         }
+```
