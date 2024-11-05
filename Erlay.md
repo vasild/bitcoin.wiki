@@ -123,7 +123,9 @@ The reason for the low 2.2% is that the node is serving IBD to other nodes. Thus
 ]
 ```
 
-(note: `invtx` is a subset of `inv` and `invtxredund` is a subset of `invtx`)
+note1: `invtx` is a subset of `inv` and `invtxredund` is a subset of `invtx`
+
+node2: the counting is imperfect because stats for all message types except `invtx` and `invtxredund` are collected at the transport level, whereas for `invtx` and `invtxredund` at the higher level which is aware of the contents of the messages
 
 ---
 
