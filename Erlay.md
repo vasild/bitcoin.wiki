@@ -94,7 +94,7 @@ The reason for the low 2.2% is that the node is serving IBD to other nodes. Thus
 
 ### Result on a fully synced non-listening node, running for ~20 hours on Nov 4:
 
-```
+```js
 [
   { message_type: 'feefilter', bytes: 4379, '% of total': '0.00052' },
   { message_type: 'getaddr', bytes: 4944, '% of total': '0.00059' },
